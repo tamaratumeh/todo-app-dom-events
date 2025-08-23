@@ -6,11 +6,11 @@ const listcontainer = document.getElementById('task-container')
 function handelSubmint(e) {
     e.preventDefault();
     const taskObj = capturInputValues()
-    
+
     if (taskObj.input === "") {
         return
     }
-        const id = Math.random();
+    const id = Math.random();
 
     const { taskEl, checkbox, taskinput } = creatTaskElement(id, taskObj.input);
 
@@ -19,12 +19,12 @@ function handelSubmint(e) {
     Inputtask.value = "";
 
     compleTetask(checkbox, taskinput);
-saveToStorage(id, taskObj.input)
+    saveToStorage(id, taskObj.input)
 }
 
 taskform.addEventListener('submit', handelSubmint)
 
-function creatTaskElement(id,input) {
+function creatTaskElement(id, input) {
     const taskEl = document.createElement('li');
     taskEl.classList.add('task-item');
     taskEl.setAttribute('id', `task-item-${id}`);
@@ -43,7 +43,7 @@ function creatTaskElement(id,input) {
 }
 
 function capturInputValues() {
-    return {input: Inputtask.value.trim() };
+    return { input: Inputtask.value.trim() };
 }
 
 
@@ -69,10 +69,10 @@ listcontainer.addEventListener('click', function (e) {
     }
 })
 
-function saveToStorage(id,input) {
+function saveToStorage(id, input) {
     const storedlist = localStorage.getItem('tasks')
     const parsedlist = JSON.parse(storedlist) || []
-    parsedlist.push({id,input})
+    parsedlist.push({ id, input })
     const stringifiedList = JSON.stringify(parsedlist)
     localStorage.setItem('tasks', stringifiedList)
 }
@@ -85,4 +85,14 @@ function removefromStorage(id) {
     localStorage.setItem('tasks', listtobestored)
 }
 
+document.addEventListener('DOMContentLoaded', e => {
+    const storedList = localStorage.getItem('tasks')
+    const parsedList = JSON.parse(storedList) || []
+
+    parsedList.forEach(item => {
+        const { taskEl, checkbox, taskinput } = creatTaskElement(item.id, item.input)
+        listcontainer.append(taskEl)
+        compleTetask(checkbox, taskinput)
+    })
+})
 
